@@ -1,18 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Extrahiert Funkamateure mit Adresse in Bremen/Bremerhaven aus der BNetzA-Rufzeichenliste
-und erzeugt daraus CSV + GPX.
-
-Installation:
-    python3 -m pip install pypdf geopy tqdm
-
-Beispiel:
-    python3 bremen_afu_to_gpx.py rufzeichenliste_afu.pdf --out bremen_afu.gpx --csv bremen_afu.csv
-
-Hinweis: Nominatim/OpenStreetMap bitte fair nutzen: Rate-Limit ist standardmäßig 1.1s.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -280,11 +267,11 @@ def main() -> int:
         description="Extrahiert Bremer/Bremerhavener Amateurfunkrufzeichen aus einem PDF und erzeugt GPX."
     )
     ap.add_argument("pdf", type=Path, help="Pfad zur Rufzeichenliste als PDF")
-    ap.add_argument("--out", type=Path, default=Path("bremen_afu.gpx"), help="GPX-Ausgabedatei")
-    ap.add_argument("--csv", type=Path, default=Path("bremen_afu.csv"), help="CSV-Ausgabedatei")
-    ap.add_argument("--skipped", type=Path, default=Path("bremen_afu_ohne_adresse.csv"), help="Protokoll für Einträge ohne Adresse")
+    ap.add_argument("--out", type=Path, default=Path("afu.gpx"), help="GPX-Ausgabedatei")
+    ap.add_argument("--csv", type=Path, default=Path("afu.csv"), help="CSV-Ausgabedatei")
+    ap.add_argument("--skipped", type=Path, default=Path("ohne_adresse.csv"), help="Protokoll für Einträge ohne Adresse")
     ap.add_argument("--cache", type=Path, default=Path("geocode_cache.json"), help="Geocoding-Cache als JSON")
-    ap.add_argument("--cities", nargs="+", default=["Bremen", "Bremerhaven"], help="Orte, die als Bremer Treffer gelten")
+    ap.add_argument("--cities", nargs="+", default=["New York", "Sydney"], help="Orte, die als Treffer gelten sollen")
     ap.add_argument("--first-page", type=int, default=1, help="erste PDF-Seite, 1-basiert")
     ap.add_argument("--last-page", type=int, default=None, help="letzte PDF-Seite, 1-basiert")
     ap.add_argument("--rate-limit", type=float, default=1.1, help="Sekunden Pause zwischen Nominatim-Anfragen")
@@ -299,7 +286,7 @@ def main() -> int:
     text = read_pdf_text(args.pdf, first_page=args.first_page, last_page=args.last_page)
     entries, skipped = parse_entries(text, cities=args.cities)
 
-    print(f"Gefundene Bremer/Bremerhavener Adress-Treffer: {len(entries)}")
+    print(f"Gefundene Adress-Treffer: {len(entries)}")
     print(f"Einträge ohne Adresse protokolliert: {len(skipped)}")
 
     if not args.no_geocode:
